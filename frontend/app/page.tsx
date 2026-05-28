@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { PlusCircle, Clock, CheckCircle, XCircle, Loader2 } from 'lucide-react';
 import { useAssignmentStore } from '@/store/assignmentStore';
 import { format } from 'date-fns';
-import type { AssignmentStatus } from '../../shared/types';
+import type { AssignmentStatus } from '@/types';
 import { clsx } from 'clsx';
 
 const statusConfig: Record<AssignmentStatus, { label: string; icon: typeof CheckCircle; color: string }> = {

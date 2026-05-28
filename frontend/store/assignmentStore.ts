@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import type { Assignment, AssignmentInput, QuestionPaper } from '../../shared/types';
+import type { Assignment, AssignmentInput, QuestionPaper } from '@/types';
 import { createAssignment, getAssignments, getAssignment, regenerateAssignment } from '@/lib/api';
 import { subscribeToAssignment, unsubscribeFromAssignment, getSocket } from '@/lib/socket';
 

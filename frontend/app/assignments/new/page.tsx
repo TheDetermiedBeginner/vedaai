@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import { clsx } from 'clsx';
 import { useAssignmentStore } from '@/store/assignmentStore';
-import type { QuestionType } from '../../../shared/types';
+import type { QuestionType } from '@/types';
 
 const QUESTION_TYPES: { value: QuestionType; label: string; desc: string }[] = [
   { value: 'mcq', label: 'MCQ', desc: 'Multiple Choice' },

@@ -5,7 +5,7 @@ import { useParams, useRouter } from 'next/navigation';
 import { Download, RefreshCw, ArrowLeft, Printer } from 'lucide-react';
 import { useAssignmentStore } from '@/store/assignmentStore';
 import { clsx } from 'clsx';
-import type { Question, Difficulty } from '../../../shared/types';
+import type { Question, Difficulty } from '@/types';
 
 const difficultyBadge: Record<Difficulty, string> = {
   easy: 'badge-easy',
