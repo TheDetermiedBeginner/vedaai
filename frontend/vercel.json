@@ -1,14 +1,4 @@
 {
   "version": 2,
-  "name": "vedaai-frontend",
-  "builds": [
-    {
-      "src": "package.json",
-      "use": "@vercel/next"
-    }
-  ],
-  "env": {
-    "NEXT_PUBLIC_API_URL": "@vedaai_api_url",
-    "NEXT_PUBLIC_WS_URL": "@vedaai_ws_url"
-  }
+  "name": "vedaai-frontend"
 }
