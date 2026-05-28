@@ -10,16 +10,27 @@ import assignmentRoutes from './routes/assignments';
 const app = express();
 const httpServer = http.createServer(app);
 
+// Parse allowed origins (comma-separated list supported)
+const allowedOrigins = config.frontendUrl.split(',').map((o) => o.trim());
+
 // Socket.io setup
 const io = new SocketIOServer(httpServer, {
   cors: {
-    origin: config.frontendUrl,
+    origin: allowedOrigins,
     methods: ['GET', 'POST'],
   },
 });
 
 // Middleware
-app.use(cors({ origin: config.frontendUrl, credentials: true }));
+app.use(cors({
+  origin: (origin, callback) => {
+    // Allow requests with no origin (mobile apps, curl, etc.)
+    if (!origin) return callback(null, true);
+    if (allowedOrigins.includes(origin)) return callback(null, true);
+    callback(new Error(`CORS blocked: ${origin}`));
+  },
+  credentials: true,
+}));
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
